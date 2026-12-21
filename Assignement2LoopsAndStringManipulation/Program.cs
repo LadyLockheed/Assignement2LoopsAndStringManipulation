@@ -1,17 +1,19 @@
-﻿namespace Assignement2LoopsAndStringManipulation
+﻿using Helpers;
+
+namespace Assignement2LoopsAndStringManipulation
+
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-           
-
+          
             do
             {
                 Console.WriteLine("Choose well");
 
-                Console.WriteLine($"0.Exit{Environment.NewLine}1.Add visitor{Environment.NewLine}");
-                string input = Console.ReadLine();
+               
+                string input = InputUtils.AskForString($"0.Exit{Environment.NewLine}1.Add visitor{Environment.NewLine}2.Group price{Environment.NewLine}");
                 uint age;
                 
 
@@ -21,7 +23,7 @@
                         Environment.Exit(0);
                         break;
                     case "1":
-                        age =CollectAge();
+                        age = InputUtils.AskForUint("Ange din ålder: ");
                         Console.WriteLine(age);
                         if(age < 20)
                         {
@@ -38,9 +40,12 @@
                                 Console.WriteLine("Standardpris: 120kr");
                             }
                         }
-                  
+
                         break;
-                    
+                    case "2":
+                        Console.WriteLine("Här räknar vi ut priset");
+                        break;
+
                     default:
                         Console.WriteLine("Invalid entry");
                         break;
@@ -53,29 +58,6 @@
 
         }
 
-        private static uint CollectAge()
-        {
-
-            do
-            {
-                Console.WriteLine("Ange din ålder:");
-                string age = Console.ReadLine();
-
-                if(uint.TryParse(age, out uint result))
-                {
-                    return result;
-                }
-                else
-                {
-                    Console.WriteLine("Not a valid input");
-                }
-
-            } while (true);
-
-         
-
-
-
-        }
+        
     }
 }
