@@ -26,18 +26,19 @@
                         if(age < 20)
                         {
                              Console.WriteLine("Ungdomspris: 80kr");
-                           
                         }
-                        else if(age > 64)
+                        else 
                         {
-                             Console.WriteLine("Pensionärspris: 90kr");
-                          
+                            if (age > 64)
+                            {
+                                Console.WriteLine("Pensionärspris: 90kr");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Standardpris: 120kr");
+                            }
                         }
-                        else
-                        {
-                             Console.WriteLine("Standardpris: 120kr");
-                         
-                        }
+                  
                         break;
                     
                     default:
