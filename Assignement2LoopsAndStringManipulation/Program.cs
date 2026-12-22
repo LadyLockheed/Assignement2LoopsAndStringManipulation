@@ -32,6 +32,8 @@ namespace Assignement2LoopsAndStringManipulation
                         ShowGroupPrice();
                         break;
                     case "3":
+                        //TODO
+                        //Worst name ever, change.
                         RepeatPrintInput();
                         break;
                     case "4":
@@ -111,8 +113,10 @@ namespace Assignement2LoopsAndStringManipulation
             } while (!success);
         }
 
- 
 
+        //TODO
+        //Add children below 5 years and senior above 100 years = tickets are free
+        //Handle multiple spaces in RepeatPrintInput, btw, worst name, need to change it
 
     }
 }
