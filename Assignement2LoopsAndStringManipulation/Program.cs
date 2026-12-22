@@ -45,6 +45,9 @@ namespace Assignement2LoopsAndStringManipulation
                     case "3":
                         RepeatPrintInput(input);
                         break;
+                    case "4":
+                        FindThirdWord();
+                        break;
                     default:
                         Console.WriteLine("Invalid entry");
                         break;
@@ -54,13 +57,38 @@ namespace Assignement2LoopsAndStringManipulation
 
 
         }
+
+        private static void FindThirdWord()
+        {
+            bool success = false;
+            do
+            {
+                string sentence = InputUtils.AskForString("Write a sentence with a least 3 words, press enter: ");
+                string[] split = sentence.Split(' ');
+
+                if(split.Length < 3)
+                {
+                    Console.WriteLine("Invalid, sentence must contain at least 3 words");
+                }
+                else
+                {
+                    Console.WriteLine($"The third word is:{split[2]}");
+                    success = true;
+                }
+
+            } while (!success);
+        }
+
         private static void Menu()
         {
             string menu =
             $"0.Exit{Environment.NewLine}" +
             $"1.Add visitor{Environment.NewLine}" +
             $"2.Group price{Environment.NewLine}" +
-            $"3.Repeat 10 times{Environment.NewLine}";
+            $"3.Repeat 10 times{Environment.NewLine}" +
+            $"4.Print the third word{Environment.NewLine}";
+
+
 
             Console.WriteLine(menu);
         }
@@ -78,5 +106,7 @@ namespace Assignement2LoopsAndStringManipulation
             Console.WriteLine();
            
         }
+
+
     }
 }
