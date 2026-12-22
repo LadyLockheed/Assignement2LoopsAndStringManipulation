@@ -1,4 +1,6 @@
-﻿using Helpers;
+﻿using Assignement2LoopsAndStringManipulation.Cinema;
+using Helpers;
+using static Helpers.ConsoleUI;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.Design;
 using System.Drawing;
@@ -33,14 +35,14 @@ namespace Assignement2LoopsAndStringManipulation
                         age = InputUtils.AskForUint("Enter your age: ");
                         AgeCategory ageCategory = TicketCalculator.GetAgeCategory(age);
                         int price = TicketCalculator.GetTicketPrice(ageCategory);
-                        Console.WriteLine($"{ageCategory} price: {price}");
+                        Print($"{ageCategory} price: {price}");
                         break;
                     case "2":
                     //Todo, extrahera allt detta till en separat metod
                         groupSize = InputUtils.AskForUint("Enter number of visitors: ");
                         groupPrice= TicketCalculator.CalculateGroupPrice(groupSize);
-                        Console.WriteLine($"Number of visitors: {groupSize}");
-                        Console.WriteLine($"Total price: {groupPrice}");
+                        Print($"Number of visitors: {groupSize}");
+                        Print($"Total price: {groupPrice}");
                         break;
                     case "3":
                         RepeatPrintInput(input);
@@ -49,12 +51,11 @@ namespace Assignement2LoopsAndStringManipulation
                         FindThirdWord();
                         break;
                     default:
-                        Console.WriteLine("Invalid entry");
+                        Print("Invalid entry");
                         break;
                 }
 
             } while (true);
-
 
         }
 
@@ -68,11 +69,11 @@ namespace Assignement2LoopsAndStringManipulation
 
                 if(split.Length < 3)
                 {
-                    Console.WriteLine("Invalid, sentence must contain at least 3 words");
+                    Print("Invalid, sentence must contain at least 3 words");
                 }
                 else
                 {
-                    Console.WriteLine($"The third word is:{split[2]}");
+                    Print($"The third word is:{split[2]}");
                     success = true;
                 }
 
@@ -88,9 +89,7 @@ namespace Assignement2LoopsAndStringManipulation
             $"3.Repeat 10 times{Environment.NewLine}" +
             $"4.Print the third word{Environment.NewLine}";
 
-
-
-            Console.WriteLine(menu);
+            Print(menu);
         }
 
 

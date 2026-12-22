@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Assignement2LoopsAndStringManipulation
+namespace Assignement2LoopsAndStringManipulation.Cinema
 {
     public class TicketCalculator
     {
