@@ -18,34 +18,21 @@ namespace Assignement2LoopsAndStringManipulation
             {
                 Menu();
 
-                string input = InputUtils.AskForString("Choose well:");
+                string selectedMenuOption = InputUtils.AskForString("Choose well:");
 
-                uint age;
-                uint groupSize;
-                int groupPrice;
-                
-
-                switch (input)
+                switch (selectedMenuOption)
                 {
                     case "0":
                         Environment.Exit(0);
                         break;
                     case "1":
-                        //Todo extrahera allt detta till en separat metod
-                        age = InputUtils.AskForUint("Enter your age: ");
-                        AgeCategory ageCategory = TicketCalculator.GetAgeCategory(age);
-                        int price = TicketCalculator.GetTicketPrice(ageCategory);
-                        Print($"{ageCategory} price: {price}");
+                        ShowTicketPrice();
                         break;
                     case "2":
-                    //Todo, extrahera allt detta till en separat metod
-                        groupSize = InputUtils.AskForUint("Enter number of visitors: ");
-                        groupPrice= TicketCalculator.CalculateGroupPrice(groupSize);
-                        Print($"Number of visitors: {groupSize}");
-                        Print($"Total price: {groupPrice}");
+                        ShowGroupPrice();
                         break;
                     case "3":
-                        RepeatPrintInput(input);
+                        RepeatPrintInput();
                         break;
                     case "4":
                         FindThirdWord();
@@ -59,6 +46,50 @@ namespace Assignement2LoopsAndStringManipulation
 
         }
 
+        private static void Menu()
+        {
+            string menu =
+            $"0.Exit{Environment.NewLine}" +
+            $"1.Add visitor{Environment.NewLine}" +
+            $"2.Group price{Environment.NewLine}" +
+            $"3.Repeat 10 times{Environment.NewLine}" +
+            $"4.Print the third word{Environment.NewLine}";
+
+            Print(menu);
+        }
+
+        //Print price based on age input
+        private static void ShowTicketPrice()
+        {
+            uint age = InputUtils.AskForUint("Enter your age: ");
+            AgeCategory ageCategory = TicketCalculator.GetAgeCategory(age);
+            int price = TicketCalculator.GetTicketPrice(ageCategory);
+            Print($"{ageCategory} price: {price}");
+        }
+
+       //Print groupprice based on groupsize and age of group memmberd
+        private static void ShowGroupPrice()
+        {
+            uint groupSize = InputUtils.AskForUint("Enter number of visitors: ");
+            int groupPrice = TicketCalculator.CalculateGroupPrice(groupSize);
+            Print($"Number of visitors: {groupSize}");
+            Print($"Total price: {groupPrice}");
+        }
+
+       //Prints input 10 times
+        private static void RepeatPrintInput()
+        {
+            string something = InputUtils.AskForString("Write something and press enter when done to se it repeated 10 times: ");
+
+            for (int i = 0; i < 10; i++)
+            {
+                Console.Write($"{i + 1}.{something} ");
+
+            }
+            Console.WriteLine();
+        }
+
+        //Prints third word of input sentence
         private static void FindThirdWord()
         {
             bool success = false;
@@ -80,31 +111,7 @@ namespace Assignement2LoopsAndStringManipulation
             } while (!success);
         }
 
-        private static void Menu()
-        {
-            string menu =
-            $"0.Exit{Environment.NewLine}" +
-            $"1.Add visitor{Environment.NewLine}" +
-            $"2.Group price{Environment.NewLine}" +
-            $"3.Repeat 10 times{Environment.NewLine}" +
-            $"4.Print the third word{Environment.NewLine}";
-
-            Print(menu);
-        }
-
-
-        private static void RepeatPrintInput(string input)
-        {
-           string something = InputUtils.AskForString("Write something and press enter when done to se it repeated 10 times: ");
-
-            for (int i = 0; i < 10; i++)
-            {
-                Console.Write($"{i + 1}.{something} ");
-                
-            }
-            Console.WriteLine();
-           
-        }
+ 
 
 
     }
