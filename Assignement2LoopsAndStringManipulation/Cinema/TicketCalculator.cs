@@ -30,8 +30,7 @@ namespace Assignement2LoopsAndStringManipulation.Cinema
 
         public static int GetTicketPrice(AgeCategory ageCategory)
         {
-            //todo
-            //bryt ut priserna till enums istället
+       
             switch (ageCategory)
             {
 
@@ -57,8 +56,7 @@ namespace Assignement2LoopsAndStringManipulation.Cinema
             Console.WriteLine("Add age for everyone in order: ");
             for (var i = 0; i < size; i++)
             {
-                Console.WriteLine($"Person{i + 1}");
-                age = InputUtils.AskForUint("Ange din ålder: ");
+                age = InputUtils.AskForUint($"Submit your age for person {i+1}: ");
                 ageCategory = GetAgeCategory(age);
                 price = GetTicketPrice(ageCategory);
                 groupPrice += price;

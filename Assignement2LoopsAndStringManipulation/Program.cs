@@ -63,7 +63,7 @@ namespace Assignement2LoopsAndStringManipulation
         //Print price based on age input
         private static void ShowTicketPrice()
         {
-            uint age = InputUtils.AskForUint("Enter your age: ");
+            uint age = InputUtils.AskForUint("Enter your age:");
             AgeCategory ageCategory = TicketCalculator.GetAgeCategory(age);
             int price = TicketCalculator.GetTicketPrice(ageCategory);
             Print($"{ageCategory} price: {price}");
@@ -72,7 +72,7 @@ namespace Assignement2LoopsAndStringManipulation
        //Print groupprice based on groupsize and age of group memmberd
         private static void ShowGroupPrice()
         {
-            uint groupSize = InputUtils.AskForUint("Enter number of visitors: ");
+            uint groupSize = InputUtils.AskForUint("Enter number of visitors:");
             int groupPrice = TicketCalculator.CalculateGroupPrice(groupSize);
             Print($"Number of visitors: {groupSize}");
             Print($"Total price: {groupPrice}");
