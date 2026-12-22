@@ -14,9 +14,10 @@ namespace Assignement2LoopsAndStringManipulation
             Console.WriteLine("Choose well");
             do
             {
+                Menu();
                
+                string input = InputUtils.AskForString("Choose well:");
 
-                string input = InputUtils.AskForString($"0.Exit{Environment.NewLine}1.Add visitor{Environment.NewLine}2.Group price{Environment.NewLine}");
                 uint age;
                 uint groupSize;
                 int groupPrice;
@@ -49,6 +50,16 @@ namespace Assignement2LoopsAndStringManipulation
             } while (true);
 
 
+        }
+        private static void Menu()
+        {
+            string menu =
+            $"0.Exit{Environment.NewLine}" +
+            $"1.Add visitor{Environment.NewLine}" +
+            $"2.Group price{Environment.NewLine}" +
+            $"3.Repeat 10 times{Environment.NewLine}";
+
+            Console.WriteLine(menu);
         }
 
        
