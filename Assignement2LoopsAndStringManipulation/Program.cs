@@ -1,6 +1,8 @@
 ﻿using Helpers;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.Design;
 using System.Drawing;
+using System.Runtime.ExceptionServices;
 
 namespace Assignement2LoopsAndStringManipulation
 
@@ -9,13 +11,11 @@ namespace Assignement2LoopsAndStringManipulation
     {
         static void Main(string[] args)
         {
-            //TODO
-            //flytta alla console.writeline till nån metod nånstans
-            Console.WriteLine("Choose well");
+ 
             do
             {
                 Menu();
-               
+
                 string input = InputUtils.AskForString("Choose well:");
 
                 uint age;
@@ -29,18 +29,21 @@ namespace Assignement2LoopsAndStringManipulation
                         Environment.Exit(0);
                         break;
                     case "1":
+                        //Todo extrahera allt detta till en separat metod
                         age = InputUtils.AskForUint("Enter your age: ");
                         AgeCategory ageCategory = TicketCalculator.GetAgeCategory(age);
                         int price = TicketCalculator.GetTicketPrice(ageCategory);
-
                         Console.WriteLine($"{ageCategory} price: {price}");
-                   
                         break;
                     case "2":
+                    //Todo, extrahera allt detta till en separat metod
                         groupSize = InputUtils.AskForUint("Enter number of visitors: ");
                         groupPrice= TicketCalculator.CalculateGroupPrice(groupSize);
                         Console.WriteLine($"Number of visitors: {groupSize}");
                         Console.WriteLine($"Total price: {groupPrice}");
+                        break;
+                    case "3":
+                        RepeatPrintInput(input);
                         break;
                     default:
                         Console.WriteLine("Invalid entry");
@@ -62,6 +65,18 @@ namespace Assignement2LoopsAndStringManipulation
             Console.WriteLine(menu);
         }
 
-       
+
+        private static void RepeatPrintInput(string input)
+        {
+           string something = InputUtils.AskForString("Write something and press enter when done: ");
+
+            for (int i = 0; i < 10; i++)
+            {
+                Console.Write($"{i + 1}.{something} ");
+                
+            }
+            Console.WriteLine();
+           
+        }
     }
 }
